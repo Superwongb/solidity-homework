@@ -4,19 +4,27 @@ pragma solidity ^0.8.0;
 
 contract PracticeContract {
     uint256[] public numbers;
-    address public admin;
-    uint256 public multiplier = 2;
-    function batchProcess(uint256[] memory inputs) external {
-        require(msg.sender == admin);
-        for (uint i = 0; i < inputs.length; i++) {
-            uint256 result = inputs[i] * multiplier;
+    address public immutable ADMIN;
+    uint256 public constant MULTIPLIER = 2;
+
+constructor() {
+    ADMIN= msg.sender;
+}
+
+    function batchProcess(uint256[] calldata inputs) external {
+        require(msg.sender == ADMIN,"not admin");
+        uint len=inputs.length;
+        for (uint i = 0; i < len; i++) {
+            uint256 result = inputs[i] * MULTIPLIER;
             numbers.push(result);
         }
     }
     function getSum() external view returns (uint256) {
-        require(msg.sender == admin);
+        require(msg.sender == ADMIN,"not admin");
         uint256 sum = 0;
-        for (uint i = 0; i < numbers.length; i++) {
+        uint len=numbers.length;
+        
+        for (uint i = 0; i < len; i++) {
             sum += numbers[i];
         }
         return sum;
