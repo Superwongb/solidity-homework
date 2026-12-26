@@ -38,5 +38,53 @@
         "file": "contracts/HelloWorld.sol"
       }
     }
+  },
+  "contracts/SumContract.sol": {
+    "__sources__": {
+      "contracts/SumContract.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.0;\r\n\r\ncontract SumContract {\r\n\r\n    //memory测试\r\n    function getSumMemory(uint[] memory data) public pure returns (uint) {\r\n        uint sum = 0;\r\n        for(uint i = 0; i < data.length; i++) {\r\n            sum += data[i];\r\n        }\r\n        return sum;\r\n    }\r\n\r\n    //calldata测试\r\n    function getSumCalldata(uint[] calldata data) public pure returns (uint) {\r\n        uint sum = 0;\r\n        for(uint i = 0; i < data.length; i++) {\r\n            sum += data[i];\r\n        }\r\n        return sum;\r\n    }\r\n}",
+        "file": "contracts/SumContract.sol"
+      }
+    }
+  },
+  "contracts/Task.sol": {
+    "__sources__": {
+      "contracts/Task.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.0;\r\n\r\n\r\ncontract Task {\r\n    uint[] public data;\r\n\r\n    // 这个函数有很多优化空间\r\n    function processData(uint[] memory input) public {\r\n        delete data;  // 清空数组\r\n        for(uint i = 0; i < input.length; i++) {\r\n            data.push(input[i] * 2);\r\n        }\r\n    }\r\n\r\n    // 这个函数也可以优化\r\n    function getSum() public view returns (uint) {\r\n        uint sum = 0;\r\n        for(uint i = 0; i < data.length; i++) {\r\n            sum += data[i];\r\n        }\r\n        return sum;\r\n    }\r\n}",
+        "file": "contracts/Task.sol"
+      }
+    }
+  },
+  "contracts/OptimizedContract.sol": {
+    "__sources__": {
+      "contracts/OptimizedContract.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\ncontract OptimizedContract {\r\n    uint[] public numbers;\r\n\r\n    function addNumbers(uint[] calldata _nums) external {\r\n        // 优化1：使用calldata参数，避免拷贝\r\n        uint len = _nums.length;  // 优化2：缓存length\r\n\r\n        for(uint i = 0; i < len; i++) {\r\n            numbers.push(_nums[i]);\r\n            // 注意：push操作还是要写Storage，这个很难避免\r\n            // 但我们已经优化了参数和length读取\r\n        }\r\n    }\r\n\r\n    function getSum() public view returns (uint) {\r\n        uint sum = 0;\r\n        uint len = numbers.length;  // 优化3：缓存Storage的length\r\n\r\n        for(uint i = 0; i < len; i++) {\r\n            sum += numbers[i];\r\n        }\r\n        return sum;\r\n    }\r\n}",
+        "file": "contracts/OptimizedContract.sol"
+      }
+    }
+  },
+  "contracts/TokenUnoptimized.sol": {
+    "__sources__": {
+      "contracts/TokenUnoptimized.sol": {
+        "content": "contract TokenUnoptimized {\r\nmapping(address => uint256) public balances;\r\naddress public owner;\r\nuint256 public totalSupply;\r\nuint256 public feeRate = 100; // 1%\r\nfunction transfer(\r\naddress to,\r\nuint256 amount,\r\nbytes memory data\r\n// 应该⽤calldata\r\n ) external {\r\n// 多次读取storage\r\nrequire(balances[msg.sender] >= amount);\r\nrequire(to != address(0));\r\nrequire(msg.sender == owner || amount >= 100); \r\n // 重复读取owner\r\n//计算⼿续费时重复读取\r\nuint256 fee = amount * feeRate / 10000; // \r\n\r\n\r\nbalances[msg.sender] -= amount;\r\nbalances[to] += amount - fee;\r\nbalances[owner] += fee; \r\ntotalSupply = totalSupply; \r\n }\r\n// Gas消耗：~80,000\r\n}",
+        "file": "contracts/TokenUnoptimized.sol"
+      }
+    }
+  },
+  "contractswork/PracticeContract.sol": {
+    "__sources__": {
+      "contractswork/PracticeContract.sol": {
+        "content": "// SPDX-License-Identifier: MIT\n\npragma solidity ^0.8.0;\n\ncontract PracticeContract {\n    uint256[] public numbers;\n    address public admin;\n    uint256 public multiplier = 2;\n    function batchProcess(uint256[] memory inputs) external {\n        require(msg.sender == admin);\n        for (uint i = 0; i < inputs.length; i++) {\n            uint256 result = inputs[i] * multiplier;\n            numbers.push(result);\n        }\n    }\n    function getSum() external view returns (uint256) {\n        require(msg.sender == admin);\n        uint256 sum = 0;\n        for (uint i = 0; i < numbers.length; i++) {\n            sum += numbers[i];\n        }\n        return sum;\n    }\n}\n",
+        "file": "contractswork/PracticeContract.sol"
+      }
+    }
+  },
+  "contractswork/HelloWorld.sol": {
+    "__sources__": {
+      "contractswork/HelloWorld.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.0;\ncontract HelloWorld {\n    string public message;\n    address public owner; // 新增\n    constructor() {\n        message = \"Hello, Solidity!\";\n        owner = msg.sender; // 新增\n    }\n    function updateMessage(string memory newMessage) public {\n        message = newMessage;\n    }\n    function getMessage() public view returns (string memory) {\n        return message;\n    }\n    function getOwner() public view returns (address) {\n        // 新增\n        return owner;\n    }\n    function isOwner() public view returns (bool) {\n        // 新增\n        return msg.sender == owner;\n    }\n}\n",
+        "file": "contractswork/HelloWorld.sol"
+      }
+    }
   }
 }

@@ -102,21 +102,21 @@
 	},
 	"settings": {
 		"compilationTarget": {
-			"contracts/HelloWorld.sol": "HelloWorld"
+			"contractswork/HelloWorld.sol": "HelloWorld"
 		},
-		"evmVersion": "cancun",
+		"evmVersion": "osaka",
 		"libraries": {},
 		"metadata": {
 			"bytecodeHash": "ipfs"
 		},
 		"optimizer": {
-			"enabled": true,
+			"enabled": false,
 			"runs": 200
 		},
 		"remappings": []
 	},
 	"sources": {
-		"contracts/HelloWorld.sol": {
+		"contractswork/HelloWorld.sol": {
 			"keccak256": "0x2a7e9b09e4bb8e691bcd1beecf723e0d7df9466873b12fe3f6a568c37c20b0e6",
 			"license": "MIT",
 			"urls": [
